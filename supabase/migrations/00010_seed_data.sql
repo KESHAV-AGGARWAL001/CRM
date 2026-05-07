@@ -1,0 +1,28 @@
+-- Migration: 00010_seed_data
+-- Description: Seed data instructions
+--
+-- No automated seed data is inserted by this migration.
+--
+-- To set up the initial admin user:
+--
+--   1. Create a user via the Supabase Dashboard (Authentication > Users > Add User).
+--      Provide the email, password, and set raw_user_meta_data to:
+--        { "full_name": "Admin Name", "role": "admin" }
+--
+--   2. The handle_new_user() trigger will automatically create a profile row
+--      with role = 'admin'.
+--
+--   3. If the user was already created without the meta_data, manually promote
+--      them by running:
+--
+--        UPDATE profiles
+--        SET role = 'admin'
+--        WHERE email = 'admin@example.com';
+--
+--   4. Optionally create an agent record for the admin if they also handle leads:
+--
+--        INSERT INTO agents (profile_id, areas_covered, specializations)
+--        SELECT id, ARRAY['Downtown'], ARRAY['Commercial']
+--        FROM profiles
+--        WHERE email = 'admin@example.com';
+--
